@@ -30,12 +30,12 @@ battery indication is hidden in the main header and reader status bar.
 
 ## Initial behaviour
 
-- Tap previous/next to navigate; tap select to confirm.
-- Hold select for power/sleep using the SDK's existing shared-key handler.
-- Press both page keys and release both for Back. Page-key events are deferred
-  until release. Held page-key shortcuts and key repeat are not implemented.
-  Chord timing and menu navigation need testing. Select is reserved for
-  confirmation and power hold; the short power action cannot be remapped.
+- Tap previous/next to navigate; their normal press and hold events are retained.
+- Tap Select once to confirm, or twice to go Back. A single tap confirms after
+  the 300 ms double-tap window; a second press in that window goes Back on release.
+- Hold Select for power/sleep using the existing shared-key handler. A long hold
+  cancels a pending tap. The short power action cannot be remapped.
+- Double-tap timing, page-key holds and menu navigation need physical testing.
 - Panel is the GDEY042T81 (400x300 native, 300x400 portrait); use the GxEPD2
   controller implementation already known to work in the previous project.
   Initially use only full monochrome refresh, not grayscale or partial refresh.
