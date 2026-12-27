@@ -297,7 +297,7 @@ void BaseTheme::applyHeaderStatus(const GfxRenderer& renderer, freeink::ui::Head
   // (passive frames), while the uiScale FONT_SMALL is for list subtitles.
   status.battery.text.font = freeink::ui::GfxRendererTarget::FONT_LABEL;
 
-  status.showBattery = true;
+  status.showBattery = !FREEINK_DEVICE_POCKETREADER;
   const uint16_t percentage = powerManager.getBatteryPercentage();
   status.battery.percent = static_cast<uint8_t>(percentage > 100 ? 100 : percentage);
   status.battery.charging = gpio.isUsbConnected();
@@ -920,7 +920,7 @@ void BaseTheme::drawStatusBar(GfxRenderer& renderer, const float bookProgress, c
   // Draw Battery
   const bool showBatteryPercentage = sb.showBatteryPercent;
 
-  if (sb.showBattery) {
+  if (sb.showBattery && !FREEINK_DEVICE_POCKETREADER) {
     GUI.drawBatteryLeft(renderer,
                         Rect{leftClusterX + leftClusterWidth, textY, metrics.batteryWidth, metrics.batteryHeight},
                         showBatteryPercentage);

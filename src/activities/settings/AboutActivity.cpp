@@ -87,6 +87,8 @@ std::string formatBytes(const uint64_t bytes) {
 // Chip part numbers, not user prose — deliberately untranslated.
 const char* displayControllerName(const BoardConfig::DisplayController c) {
   switch (c) {
+    case BoardConfig::DisplayController::SSD1683:
+      return "SSD1683";
     case BoardConfig::DisplayController::SSD1677:
       return "SSD1677";
     case BoardConfig::DisplayController::UC8253:

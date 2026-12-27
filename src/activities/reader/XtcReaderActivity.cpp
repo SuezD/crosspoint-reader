@@ -204,6 +204,18 @@ void XtcReaderActivity::renderPage() {
       }
     }
 
+    if (!renderer.grayscaleCapabilities().supported()) {
+      renderer.displayBuffer(pagesUntilFullRefresh <= 1 ? HalDisplay::HALF_REFRESH : HalDisplay::FAST_REFRESH);
+      if (pagesUntilFullRefresh <= 1) {
+        pagesUntilFullRefresh = SETTINGS.getRefreshFrequency();
+      } else {
+        pagesUntilFullRefresh--;
+      }
+      free(pageBuffer);
+      markPageRendered();
+      return;
+    }
+
     if (pagesUntilFullRefresh <= 1) {
       // Periodic ghost cleanup: scrub via the normal path, then run the
       // settle flavor of the grayscale base pass (DTM planes are equal after
