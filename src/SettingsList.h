@@ -209,6 +209,9 @@ struct ShortPowerButtonOption {
 
 // Menu order differs from the persisted enum order, so map by value.
 inline std::vector<ShortPowerButtonOption> shortPowerButtonOptions() {
+#if FREEINK_DEVICE_POCKETREADER
+  return {{StrId::STR_IGNORE, CrossPointSettings::IGNORE}};
+#endif
   std::vector<ShortPowerButtonOption> options = {{StrId::STR_IGNORE, CrossPointSettings::IGNORE},
                                                  {StrId::STR_SLEEP, CrossPointSettings::SLEEP},
                                                  {StrId::STR_PAGE_TURN, CrossPointSettings::PAGE_TURN},
@@ -298,6 +301,9 @@ size_t countBaseSettings();
 // True if this board hides the setting at runtime. UI-only: the probes have not
 // run at load time, so the base list keeps these keys persisted.
 inline bool isHiddenOnDevice(const SettingInfo& s) {
+#if FREEINK_DEVICE_POCKETREADER
+  if (s.nameId == StrId::STR_SHORT_PWR_BTN) return true;
+#endif
   switch (s.nameId) {
     // Frontlit and lightless variants of a board share one binary (EEGO A4);
     // presence is the I2C probe result from Frontlight.begin(). The slide

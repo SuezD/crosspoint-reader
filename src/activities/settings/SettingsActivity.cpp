@@ -235,7 +235,7 @@ void SettingsActivity::rebuildSettings() {
   // asset isn't published yet just report no update available. The Picco's
   // stock layout has one app slot (partitions_picco.csv), so it cannot update
   // itself either way.
-  if (!BoardConfig::isPicco()) {
+  if (!BoardConfig::isPicco() && !FREEINK_DEVICE_POCKETREADER) {
     addAction(SettingsSection::General, StrId::STR_CHECK_UPDATES, SettingAction::CheckForUpdates);
     addAction(SettingsSection::General, StrId::STR_SD_FIRMWARE_UPDATE, SettingAction::SdFirmwareUpdate);
   }
